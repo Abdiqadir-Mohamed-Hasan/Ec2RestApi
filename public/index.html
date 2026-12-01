@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Abdiqadir Mohamed Hassan - Full Stack Developer | UI/UX Designer | System Analyst">
+  <title>Abdiqadir Mohamed Hassan | Full Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-bg: #fafafa;
+      --color-bg-elevated: #ffffff;
+      --color-text: #1a1a2e;
+      --color-text-muted: #6b7280;
+      --color-accent: #00c6ff;
+      --color-accent-hover: #0072ff;
+      --color-accent-light: #cceeff;
+      --color-border: #e5e7eb;
+      --color-border-focus: #00c6ff;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+      --transition-fast: 150ms ease;
+      --transition-base: 250ms ease;
+      --transition-slow: 400ms ease;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-display: 'Space Grotesk', var(--font-sans);
+      --container-max: 720px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-bg: #0d1117;
+        --color-bg-elevated: #161b22;
+        --color-text: #e6edf3;
+        --color-text-muted: #8b949e;
+        --color-accent: #00c6ff;
+        --color-accent-hover: #58a6ff;
+        --color-accent-light: #003d4d;
+        --color-border: #30363d;
+        --color-border-focus: #00c6ff;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: clamp(2rem, 5vw, 4rem) 1.5rem;
+      transition: background var(--transition-base), color var(--transition-base);
+    }
+
+    /* Background pattern */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 80%, var(--color-accent-light) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, var(--color-accent-light) 0%, transparent 50%);
+      opacity: 0.5;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body::before {
+        background-image:
+          radial-gradient(circle at 20% 80%, rgba(0, 198, 255, 0.15) 0%, transparent 50%),
+          radial-gradient(circle at 80% 20%, rgba(0, 198, 255, 0.15) 0%, transparent 50%);
+      }
+    }
+
+    .portfolio-card {
+      width: 100%;
+      max-width: var(--container-max);
+      background: var(--color-bg-elevated);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xl);
+      overflow: hidden;
+      animation: cardEnter 0.6s var(--transition-slow) both;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Header Section */
+    .header {
+      padding: clamp(2.5rem, 6vw, 3.5rem) clamp(1.5rem, 4vw, 2.5rem);
+      text-align: center;
+      position: relative;
+    }
+
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--color-accent), var(--color-accent-hover));
+      border-radius: var(--radius-full);
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      display: inline-flex;
+      margin-bottom: 1.5rem;
+    }
+
+    .avatar {
+      width: clamp(100px, 18vw, 140px);
+      height: clamp(100px, 18vw, 140px);
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-accent), var(--color-accent-hover));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 700;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      box-shadow:
+        var(--shadow-lg),
+        0 0 0 4px var(--color-bg-elevated),
+        0 0 0 6px var(--color-accent-light);
+      transition: transform var(--transition-base), box-shadow var(--transition-base);
+    }
+
+    .avatar:hover {
+      transform: scale(1.02);
+      box-shadow:
+        var(--shadow-xl),
+        0 0 0 4px var(--color-bg-elevated),
+        0 0 0 8px var(--color-accent-light);
+    }
+
+    .avatar-ring {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid var(--color-accent);
+      opacity: 0.3;
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.3; }
+      50% { transform: scale(1.08); opacity: 0.1; }
+    }
+
+    .name {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, var(--color-text), var(--color-text-muted));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .title {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      font-weight: 500;
+      color: var(--color-accent);
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.01em;
+    }
+
+    .tagline {
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      color: var(--color-text-muted);
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* Location badge */
+    .location {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      margin-top: 0.75rem;
+      padding: 0.375rem 0.875rem;
+      background: var(--color-accent-light);
+      border: 1px solid var(--color-accent);
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--color-accent);
+    }
+
+    .location svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Contact Section */
+    .contacts {
+      padding: 0 clamp(1.5rem, 4vw, 2.5rem) clamp(2rem, 5vw, 3rem);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      padding: 0.75rem 1.25rem;
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      color: var(--color-text);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .contact-btn:hover {
+      background: var(--color-accent-light);
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-btn:focus-visible {
+      outline: none;
+      border-color: var(--color-border-focus);
+      box-shadow: 0 0 0 3px var(--color-accent-light);
+    }
+
+    .contact-btn:active {
+      transform: translateY(0);
+    }
+
+    .contact-btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      transition: transform var(--transition-fast);
+    }
+
+    .contact-btn:hover svg {
+      transform: scale(1.1);
+    }
+
+    .contact-btn.primary {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+      color: white;
+    }
+
+    .contact-btn.primary:hover {
+      background: var(--color-accent-hover);
+      border-color: var(--color-accent-hover);
+      color: white;
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+      margin: 0 clamp(1.5rem, 4vw, 2.5rem);
+    }
+
+    /* About Section */
+    .about {
+      padding: clamp(2rem, 5vw, 2.5rem) clamp(1.5rem, 4vw, 2.5rem);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 3vw, 1.5rem);
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-title::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--color-accent);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .about-text {
+      color: var(--color-text-muted);
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+
+    .about-text strong {
+      color: var(--color-text);
+      font-weight: 600;
+    }
+
+    /* Skills Section */
+    .skills {
+      padding: 0 clamp(1.5rem, 4vw, 2.5rem) clamp(2rem, 5vw, 3rem);
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-tag {
+      padding: 0.5rem 1rem;
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      transition: all var(--transition-fast);
+    }
+
+    .skill-tag:hover {
+      background: var(--color-accent-light);
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+      transform: translateY(-1px);
+    }
+
+    /* Footer */
+    .footer {
+      padding: 1.5rem clamp(1.5rem, 4vw, 2.5rem);
+      text-align: center;
+      border-top: 1px solid var(--color-border);
+      background: var(--color-bg);
+    }
+
+    .footer-text {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+    }
+
+    .footer-text a {
+      color: var(--color-accent);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color var(--transition-fast);
+    }
+
+    .footer-text a:hover {
+      text-decoration: underline;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Focus styles for accessibility */
+    :focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <article class="portfolio-card" role="main">
+    <header class="header">
+      <div class="avatar-wrapper">
+        <div class="avatar-ring" aria-hidden="true"></div>
+        <div class="avatar" aria-label="Profile image">AMH</div>
+      </div>
+      <h1 class="name">Abdiqadir Mohamed Hassan</h1>
+      <p class="title">Full Stack Developer | UI/UX Designer | System Analyst</p>
+      <p class="tagline">Building high-performance web applications with clean front-ends and robust back-ends. Turning complex ideas into scalable, user-centric digital solutions.</p>
+      <div class="location" aria-label="Location">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Mogadishu, Somalia 🇸🇴</span>
+      </div>
+    </header>
+
+    <nav class="contacts" aria-label="Contact links">
+      <a href="https://github.com/abdikaadir-moha" class="contact-btn primary" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a href="https://linkedin.com/in/abdikaadir-moha" class="contact-btn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        <span>LinkedIn</span>
+      </a>
+      <a href="mailto:cabdiqaadirkaadir@gmail.com" class="contact-btn" aria-label="Email">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span>Email</span>
+      </a>
+    </nav>
+
+    <hr class="divider" aria-hidden="true">
+
+    <section class="about" aria-labelledby="about-title">
+      <h2 class="section-title" id="about-title">About</h2>
+      <p class="about-text">
+        Hi, I'm <strong>Abdiqadir Mohamed Hassan</strong> — a <strong>Full Stack Developer</strong>, <strong>UI/UX Designer</strong>, and <strong>System Analyst</strong> from Somalia 🇸🇴.
+        <br><br>
+        With <strong>3+ years of experience</strong>, I build high-performance web applications with clean front-ends and robust back-ends. I turn complex ideas into scalable, user-centric digital solutions.
+        <br><br>
+        I also love designing in <strong>Figma</strong>, optimizing databases, and mentoring upcoming developers in the Somali tech community. Currently diving deeper into <strong>Next.js</strong> and cloud architecture.
+      </p>
+    </section>
+
+    <section class="skills" aria-labelledby="skills-title">
+      <h2 class="section-title" id="skills-title">Tech Stack</h2>
+      <div class="skills-grid">
+        <span class="skill-tag">HTML5</span>
+        <span class="skill-tag">CSS3</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">Tailwind CSS</span>
+        <span class="skill-tag">Bootstrap</span>
+        <span class="skill-tag">Node.js</span>
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">GitHub</span>
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">VS Code</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">MongoDB</span>
+        <span class="skill-tag">Photoshop</span>
+        <span class="skill-tag">Canva</span>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p class="footer-text">
+        &copy; <span id="year"></span> Abdiqadir Mohamed Hassan.
+        Built with <a href="https://github.com/abdikaadir-moha" target="_blank" rel="noopener">GitHub</a> & care.
+      </p>
+    </footer>
+  </article>
+
+  <script>
+    // Update year automatically
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth entrance animation for skill tags
+    const skillTags = document.querySelectorAll('.skill-tag');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          entry.target.style.animation = `fadeInUp 0.4s ${index * 0.05}s ease both`;
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    skillTags.forEach(tag => {
+      tag.style.opacity = '0';
+      observer.observe(tag);
+    });
+
+    // Add keyframe dynamically
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>

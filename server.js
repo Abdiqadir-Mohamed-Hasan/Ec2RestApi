@@ -1,9 +1,11 @@
 const express = require("express");
+const path = require("path");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
+app.use(express.static(path.join(__dirname, "public")));
 
 // In-memory sample data
 let items = [
@@ -12,8 +14,8 @@ let items = [
 ];
 let nextId = 3;
 
-// Root endpoint
-app.get("/", (req, res) => {
+// API info endpoint (root "/" serves public/index.html)
+app.get("/api", (req, res) => {
   res.json({
     message: "REST API is running on AWS EC2!",
     endpoints: {
