@@ -1,3 +1,4 @@
 node_modules/
 .env
 *.log
+EC2_DEPLOYMENT_STEPS.md
