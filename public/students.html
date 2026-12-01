@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Management | Hosted on AWS EC2</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 2rem 1rem;
+      line-height: 1.5;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    h1 { font-size: 1.6rem; color: #38bdf8; }
+    a.back {
+      color: #94a3b8;
+      text-decoration: none;
+      border: 1px solid #334155;
+      padding: 0.4rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    a.back:hover { color: #fff; border-color: #38bdf8; }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 { font-size: 1.1rem; margin-bottom: 1rem; color: #f8fafc; }
+    form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+    }
+    input {
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    input:focus { outline: none; border-color: #38bdf8; }
+    button {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #0369a1; }
+    button.danger { background: #dc2626; padding: 0.35rem 0.7rem; font-size: 0.85rem; }
+    button.danger:hover { background: #b91c1c; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td {
+      text-align: left;
+      padding: 0.75rem 0.6rem;
+      border-bottom: 1px solid #334155;
+      font-size: 0.92rem;
+    }
+    th { color: #94a3b8; font-weight: 600; }
+    .status { font-size: 0.85rem; color: #4ade80; margin-top: 0.75rem; min-height: 1.2rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Student Management System</h1>
+        <p style="color:#94a3b8;font-size:0.9rem;">Node.js + Express + SQLite Database on AWS EC2</p>
+      </div>
+      <a class="back" href="/">← Back to Portfolio</a>
+    </header>
+
+    <div class="card">
+      <h2>Add New Student</h2>
+      <form id="studentForm">
+        <input type="text" id="name" placeholder="Full Name" required />
+        <input type="email" id="email" placeholder="Email" required />
+        <input type="text" id="department" placeholder="Department" required />
+        <input type="number" id="gpa" placeholder="GPA (0.0 - 4.0)" step="0.01" min="0" max="4" required />
+        <button type="submit">Add Student</button>
+      </form>
+      <div class="status" id="status"></div>
+    </div>
+
+    <div class="card">
+      <h2>Saved Students (SQLite DB)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Department</th>
+              <th>GPA</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="studentTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const table = document.getElementById("studentTable");
+    const statusEl = document.getElementById("status");
+    const form = document.getElementById("studentForm");
+
+    async function loadStudents() {
+      const res = await fetch("/api/students");
+      const students = await res.json();
+      table.innerHTML = students.map(s => `
+        <tr>
+          <td>${s.id}</td>
+          <td>${s.name}</td>
+          <td>${s.email}</td>
+          <td>${s.department}</td>
+          <td>${Number(s.gpa).toFixed(2)}</td>
+          <td><button class="danger" onclick="deleteStudent(${s.id})">Delete</button></td>
+        </tr>
+      `).join("");
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        department: document.getElementById("department").value,
+        gpa: parseFloat(document.getElementById("gpa").value)
+      };
+      const res = await fetch("/api/students", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        form.reset();
+        statusEl.textContent = "Student saved to SQLite database on EC2!";
+        loadStudents();
+      } else {
+        const err = await res.json();
+        statusEl.textContent = "Error: " + (err.error || "Failed to save");
+      }
+    });
+
+    async function deleteStudent(id) {
+      await fetch("/api/students/" + id, { method: "DELETE" });
+      statusEl.textContent = "Student deleted from SQLite database.";
+      loadStudents();
+    }
+
+    loadStudents();
+  </script>
+</body>
+</html>
